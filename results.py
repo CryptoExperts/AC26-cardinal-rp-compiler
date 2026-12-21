@@ -645,7 +645,7 @@ def compare_raccoon_sign():
 
 
       to_save = np.array(
-        [Advantages, Complexities],
+        [{k: float(v) for k, v in Advantages.items()}, Complexities],
         dtype=object
       )
       os.makedirs(os.path.dirname(filename_prec_raccoon), exist_ok=True)
@@ -734,7 +734,7 @@ def compare_raccoon_keygen():
       Advantages["DI Ideal"] = res_keygen_di_id
 
       to_save = np.array(
-        [Advantages, Complexities],
+        [{k: float(v) for k, v in Advantages.items()}, Complexities],
         dtype=object
       )
       os.makedirs(os.path.dirname(filename_prec_raccoon), exist_ok=True)

@@ -779,7 +779,7 @@ def rpc_keygen_optimized_RPRefresh (n, p, thr, compute_pgref_RPRefresh, is_ze) :
   eps, gamma3 = optimize_keygen_gamma3(n, t, tri, p, eps, thr, gamma1, gamma2, compute_pgref_RPRefresh)
 
   to_save = np.array(
-        [eps, gamma1, gamma2, gamma3],
+        [float(eps), gamma1, gamma2, gamma3],
         dtype=object
   )
   np.save(filename_prec, to_save)
@@ -1136,7 +1136,7 @@ def rpc_sign_optimized_RPRefresh (n, p, thr, compute_pgref_RPRefresh, is_ze) :
   eps, gamma3 = optimize_sign_gamma3(n, t, tri, p, eps, thr, gamma1, gamma2, compute_pgref_RPRefresh)
 
   to_save = np.array(
-    [eps, gamma1, gamma2, gamma3],dtype=object
+    [float(eps), gamma1, gamma2, gamma3],dtype=object
   )
   np.save(filename_prec, to_save)
 

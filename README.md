@@ -14,28 +14,67 @@
 
 # AC26 - Cardinal RP Compiler
 
-This repository contains all the scripts necessary to reproduce the results
-presented in the paper :
+This repository contains all the scripts necessary to reproduce the results presented in the paper:
 
 "A Unified Analysis of Refresh Gadgets in the Random Probing Model" by Sonia Belaïd, Victor Normand and Matthieu Rivain, published at Asiacrypt 2026.
 
-Specifically, these scripts reproduce Figures 2, 6a, 6b, 7, and 10, as well as the result stated in the last sentence of Section 5.3.
+Two versions of the paper are available:
 
-In the following, we may refer to the full version of this publication, which includes an appendix and minor revisions to the main text. In particular, additional figures have been included, some in the main body and others in the appendix, which is why we refer to figures from the full version rather than those in the published version. The full version is available here:
+- **Proceedings version:** [ASIACRYPT 2026, Springer LNCS](https://doi.org/10.1007/978-3-032-45186-6_5).
+- **Full version:** [Cryptology ePrint Archive, Report 2026/2015](https://eprint.iacr.org/2026/2015).
 
-https://eprint.iacr.org/2026/2015
+The full version includes an appendix, minor revisions to the main text, and additional figures. Throughout this repository, we refer to the numbering of the full version.
+
+The following table provides the correspondence between the results reproduced by this artifact and their locations in both versions of the paper.
+
+| Function in `results.py` | Full version (ePrint) | Proceedings version |
+|---|---|---|
+| `compare_refresh_st1()` | Figure 2 | Figure 2 |
+| `test_precision_gRPC()` and `test_precision_cRPC()` | Last sentence of Section 5.3 | Last sentence of Section 5.3 |
+| `AES_graph(8, 2**-16)` | Figure 6a | Figure 6a |
+| `AES_graph(3, 2**-16)` | Figure 6b | Figure 6b |
+| `composition_genRPC_ideal_plot()` | Figure 7 | Full version only |
+| `compare_raccoon_sign()` | Figure 10 | Full version only |
+
+Results marked as "Full version only" are not included in the proceedings version.
 
 This project reuses files from other MIT-licensed CryptoExperts repositories.
 
-## Dependencies
+## Dependencies and Execution Environment
 
-This script requires : 
-  - Python 3.x
-  - `numpy`, `matplotlib`, `scipy`, `sympy`
+This project requires:
 
-To install dependencies, run :
+- Python 3.13.7
+- NumPy, Matplotlib, SciPy, and SymPy.
+- A LaTeX installation for rendering the figures.
 
-`pip install numpy matplotlib scipy sympy`
+The reference execution environment uses the following versions:
+
+| Software | Version |
+|---|---|
+| Python | 3.13.7 |
+| NumPy | 2.4.1 |
+| Matplotlib | 3.10.8 |
+| SciPy | 1.17.0 |
+| SymPy | 1.14.0 |
+
+The exact versions of the Python libraries are specified in `requirements.txt`. To install these dependencies, run:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+On Debian/Ubuntu, the LaTeX dependencies can be installed using:
+
+```bash
+sudo apt install texlive-latex-extra texlive-fonts-recommended dvipng
+```
+
+All commands should be executed from the root directory of the repository.
+
+Some computations use multiprocessing with up to 16 worker processes. Precomputed results are provided to reduce execution time.
+
+Minor numerical differences may occur across hardware architectures, operating systems, and library versions due to differences in floating-point arithmetic. Minor differences in axis limits and tick locations may also occur across Matplotlib versions, without affecting the computed security bounds.
 
 ## Usage
 
@@ -166,6 +205,29 @@ in [results.py] for a better understanding of what each parameter does.
 
   9. A repository `prec` containing all the precomputations made for the 
   graphs (which can be removed without any issues).
+
+### IronMask Results (`env_IRA/`)
+
+The `env_IRA/` directory contains the precomputed outputs of IronMask used to validate our analytical and compositional methods. These outputs were obtained as follows:
+
+1. The refresh gadgets studied in the paper were described using the input format supported by IronMask.
+
+2. IronMask was executed using the following commands to compute the cardinal RPC and general RPC tables, respectively:
+
+   ```bash
+   ./ironmask cardRPC refresh_type.sage -c x
+   ./ironmask genRPC refresh_type.sage -c x
+   ```
+
+   Here, `refresh_type.sage` denotes the description of the refresh gadget, and `x` specifies the number of coefficients computed exactly.
+
+3. The outputs of these commands were stored as `.txt` files in the `env_IRA/` directory.
+
+4. The functions provided in `fromIRA.py` parse these files and compute the corresponding cardinal RPC and general RPC envelopes for a given leakage probability.
+
+The current public version of the IronMask repository does not yet include the Python scripts used to generate the `.sage` files describing the refresh gadgets studied in this work in the IronMask input format. These scripts will be made publicly available in a future update of the IronMask repository.
+
+In the meantime, all the IronMask outputs required to reproduce our results are provided in the `env_IRA/` directory. Therefore, installing or running IronMask is not necessary to reproduce the results presented in the paper.
 
 ## License
 
